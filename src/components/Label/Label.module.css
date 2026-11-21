@@ -1,0 +1,19 @@
+@reference "../../styles/build.css";
+
+/* See Button.module.css for the layer and `:global(...)` conventions. */
+
+@layer components {
+  .label {
+    @apply flex items-center gap-2 text-sm leading-none font-medium select-none;
+
+    /* Inside a parent with class="group" data-disabled="true" */
+    :global(.group)[data-disabled="true"] & {
+      @apply pointer-events-none opacity-50;
+    }
+
+    /* After a disabled sibling input that has class="peer" */
+    :global(.peer):disabled ~ & {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+}

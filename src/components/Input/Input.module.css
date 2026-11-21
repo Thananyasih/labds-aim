@@ -1,0 +1,21 @@
+@reference "../../styles/build.css";
+
+/* See Button.module.css for the layer and `:global(.dark)` conventions. */
+
+@layer components {
+  .input {
+    @apply h-9 w-full min-w-0 rounded-3xl border border-transparent bg-input/50 px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none md:text-sm;
+    @apply placeholder:text-muted-foreground;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    @apply disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;
+    @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20;
+
+    &::file-selector-button {
+      @apply inline-flex h-7 border-0 bg-transparent text-sm font-medium text-foreground;
+    }
+
+    :global(.dark) &[aria-invalid="true"] {
+      @apply border-destructive/50 ring-destructive/40;
+    }
+  }
+}

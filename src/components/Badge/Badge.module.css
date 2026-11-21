@@ -1,0 +1,74 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer and `:global(.dark)` conventions.
+ * Variants are selected with the data-variant attribute that useRender
+ * renders from Badge's state.
+ */
+
+@layer components {
+  .badge {
+    @apply inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-3xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all;
+    @apply focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50;
+    @apply aria-invalid:border-destructive aria-invalid:ring-destructive/20;
+    @apply has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5;
+
+    & > svg {
+      @apply pointer-events-none size-3!;
+    }
+
+    :global(.dark) &[aria-invalid="true"] {
+      @apply ring-destructive/40;
+    }
+  }
+
+  /* ---------- Variants ---------- */
+
+  .badge[data-variant="default"] {
+    @apply bg-primary text-primary-foreground;
+
+    &:is(a):hover {
+      @apply bg-primary/80;
+    }
+  }
+
+  .badge[data-variant="secondary"] {
+    @apply bg-secondary text-secondary-foreground;
+
+    &:is(a):hover {
+      @apply bg-secondary/80;
+    }
+  }
+
+  .badge[data-variant="destructive"] {
+    @apply bg-destructive/10 text-destructive focus-visible:ring-destructive/20;
+
+    &:is(a):hover {
+      @apply bg-destructive/20;
+    }
+
+    :global(.dark) & {
+      @apply bg-destructive/20 focus-visible:ring-destructive/40;
+    }
+  }
+
+  .badge[data-variant="outline"] {
+    @apply border-border text-foreground;
+
+    &:is(a):hover {
+      @apply bg-muted text-muted-foreground;
+    }
+  }
+
+  .badge[data-variant="ghost"] {
+    @apply hover:bg-muted hover:text-muted-foreground;
+
+    :global(.dark) & {
+      @apply hover:bg-muted/50;
+    }
+  }
+
+  .badge[data-variant="link"] {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+}

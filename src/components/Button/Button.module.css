@@ -1,0 +1,130 @@
+@reference "../../styles/build.css";
+
+/*
+ * Button styles. Variants and sizes are selected with the data-variant and
+ * data-size attributes that Button.tsx renders.
+ *
+ * Everything sits in @layer components, so Tailwind utilities passed through
+ * `className` (which live in @layer utilities) always win.
+ *
+ * Avoid `@apply dark:*` / `group-*` / `peer-*` here: they compile to class
+ * selectors (.dark, .group, .peer) that CSS Modules would hash. Use
+ * `:global(.dark) &` instead.
+ */
+
+@layer components {
+  .button {
+    @apply inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+    @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20;
+
+    &:active:not([aria-haspopup]) {
+      @apply translate-y-px;
+    }
+
+    & svg {
+      @apply pointer-events-none shrink-0;
+    }
+
+    & svg:not([class*="size-"]) {
+      @apply size-4;
+    }
+
+    :global(.dark) &[aria-invalid="true"] {
+      @apply border-destructive/50 ring-destructive/40;
+    }
+  }
+
+  /* ---------- Variants ---------- */
+
+  .button[data-variant="default"] {
+    @apply bg-primary text-primary-foreground hover:bg-primary/80;
+  }
+
+  .button[data-variant="outline"] {
+    @apply border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground;
+
+    :global(.dark) & {
+      @apply bg-transparent hover:bg-input/30;
+    }
+  }
+
+  .button[data-variant="secondary"] {
+    @apply bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground;
+
+    &:hover {
+      background-color: color-mix(
+        in oklch,
+        var(--secondary),
+        var(--foreground) 5%
+      );
+    }
+  }
+
+  .button[data-variant="ghost"] {
+    @apply hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground;
+
+    :global(.dark) & {
+      @apply hover:bg-muted/50;
+    }
+  }
+
+  .button[data-variant="destructive"] {
+    @apply bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20;
+
+    :global(.dark) & {
+      @apply bg-destructive/20 hover:bg-destructive/30 focus-visible:ring-destructive/40;
+    }
+  }
+
+  .button[data-variant="link"] {
+    @apply text-primary underline-offset-4 hover:underline;
+  }
+
+  /* ---------- Sizes ---------- */
+
+  .button[data-size="default"] {
+    @apply h-9 gap-1.5 px-3;
+    @apply has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5;
+  }
+
+  .button[data-size="xs"] {
+    @apply h-6 gap-1 px-2.5 text-xs;
+    @apply has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+
+    & svg:not([class*="size-"]) {
+      @apply size-3;
+    }
+  }
+
+  .button[data-size="sm"] {
+    @apply h-8 gap-1 px-3;
+    @apply has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2;
+  }
+
+  .button[data-size="lg"] {
+    @apply h-10 gap-1.5 px-4;
+    @apply has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3;
+  }
+
+  .button[data-size="icon"] {
+    @apply size-9;
+  }
+
+  .button[data-size="icon-xs"] {
+    @apply size-6;
+
+    & svg:not([class*="size-"]) {
+      @apply size-3;
+    }
+  }
+
+  .button[data-size="icon-sm"] {
+    @apply size-8;
+  }
+
+  .button[data-size="icon-lg"] {
+    @apply size-10;
+  }
+}

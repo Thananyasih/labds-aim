@@ -1,0 +1,9 @@
+/*
+ * Public stylesheet: `@import "@thananya/lab-ds/styles.css"` after
+ * `@import "tailwindcss"` in the consuming app.
+ *
+ * tokens.css is raw (compiled by the consumer's Tailwind); components.css is
+ * the CSS Modules output that `vite build` writes to dist/. Only valid in dist/.
+ */
+@import "./tokens.css";
+@import "./components.css";
