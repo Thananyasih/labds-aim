@@ -1,3 +1,5 @@
-dist
-node_modules
+dist/
+node_modules/
+storybook-static/
+coverage/
 pnpm-lock.yaml

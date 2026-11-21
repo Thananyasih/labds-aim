@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "storybook",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "pnpm@10.18.0", "storybook", "--no-open"],
+      "port": 6006
+    }
+  ]
+}

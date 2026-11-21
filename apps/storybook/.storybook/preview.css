@@ -1,0 +1,15 @@
+/*
+ * Storybook only. Mirrors a consuming app: Tailwind, then the package's raw
+ * tokens (in dist they ship inside @thananya/lab-ds/styles.css). Component
+ * styles come from their CSS Modules, compiled from source by Vite. Utilities
+ * are generated for the stories so `className` overrides can be checked.
+ */
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/tokens.css";
+@source "../../../packages/ui/src/**/*.stories.tsx";
+@source "../../../packages/ui/src/components/**/*.tsx";
+
+:root {
+  /* The app loads Inter with next/font as --font-sans. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
