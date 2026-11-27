@@ -6,7 +6,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 `@thananya/lab-ds` is the design system: tokens and components live here, and this repo is their single source of truth. It will go to the public npm registry (npmjs.com) under the MIT license. **Publishing is planned for Week 4; don't publish before then.** Its main consumers are Next.js (App Router) apps, but the package has no Next.js dependency and is built with Vite.
 
-The first consumer is the DSAI-adv Next.js app (`~/Desktop/DSwithAI/DSAI-adv`). It installs this repo as a local `file:` dependency and has no component copies of its own; see "Consumers" below. Storybook isn't set up yet.
+The first consumer is the DSAI-adv Next.js app (`~/Desktop/DSwithAI/DSAI-adv`). It installs this repo as a local `file:` dependency and has no component copies of its own; see "Consumers" below. Storybook lives in `apps/storybook`; see "Documentation and Storybook" below.
 
 Stack: React 19 · TypeScript 6 · Base UI (`@base-ui/react`) · Tailwind CSS v4 · CSS Modules · `cn` · Vite 8 library mode · Vitest + Testing Library · ESLint + Prettier · pnpm 10.
 
@@ -25,12 +25,14 @@ Run these from the repo root. pnpm is pinned in `packageManager`. If `pnpm` isn'
 | One test file          | `pnpm vitest run src/components/Button/Button.test.tsx`      |
 | One test by name       | `pnpm vitest run -t "render prop"`                           |
 | Check tarball contents | `pnpm build && npm pack --dry-run` (pnpm has no `--dry-run`) |
+| Storybook (dev, :6006) | `pnpm storybook`                                             |
+| Build Storybook        | `pnpm build-storybook`                                       |
 
 `prepublishOnly` runs typecheck, lint, test and build in that order.
 
 ## Architecture
 
-- `src/components/<Name>/`: one PascalCase folder per component, holding `<Name>.tsx` (markup and semantic props only, no Tailwind classes), `<Name>.module.css` (all styling, written with `@apply`) and `index.ts`. Rules for both files are in "Component conventions" below.
+- `src/components/<Name>/`: one PascalCase folder per component, holding `<Name>.tsx` (markup and semantic props only, no Tailwind classes), `<Name>.module.css` (all styling, written with `@apply`), `index.ts`, `<Name>.stories.tsx` and `<Name>.md` (the usage doc). Rules for the TSX and CSS are in "Component conventions" below; rules for the stories and doc are in "Documentation and Storybook".
 - Import components from each other with relative paths (e.g. `../Button`). There is no `@/` alias here.
 - `src/index.ts`: the public API. Anything not exported here is private. Adding, renaming or removing an export here changes the public API, so treat it as a semver decision.
 - `src/lib/utils.ts` re-exports `cn` from the `cn` package (a clsx + tailwind-merge replacement).
@@ -52,7 +54,7 @@ Run these from the repo root. pnpm is pinned in `packageManager`. If `pnpm` isn'
   - **Never `@apply dark:*`, `group-*` or `peer-*` in a module.** They compile to `.dark` / `.group` / `.peer` class selectors, which CSS Modules hashes, so the rule silently never matches. Write `:global(.dark) & { … }`, `:global(.group)[data-disabled="true"] & { … }` or `:global(.peer):disabled ~ & { … }` instead. Pseudo-class and attribute variants (`hover:`, `focus-visible:`, `aria-invalid:`, `data-open:`, `md:`) are safe to `@apply`.
   - **Animations:** CSS Modules also hashes animation names. `@apply animate-in` / `animate-out` (tw-animate-css) only works if the module declares its own `@keyframes enter` / `exit`. Copy them from `Dialog.module.css`.
 - **Starting from shadcn:** this repo has no `components.json`, so `shadcn add` doesn't install here. Read the registry source with `npx shadcn@latest view <name>` and port it into the folder layout above: classes into the module, `cva` variants into `data-*` selectors, imports of other components as relative paths (`../Button`).
-- **New component checklist:** export it from `src/index.ts`, then `pnpm build` and commit the updated `CATALOG.md`.
+- **New component checklist:** export it from `src/index.ts`, add `<Name>.stories.tsx` and `<Name>.md` (see "Documentation and Storybook"), then `pnpm build` and commit the updated `CATALOG.md`.
 
 ### Styles: three files, three jobs
 
@@ -70,6 +72,48 @@ These are easy to break, and the break only shows up in consuming apps:
 - Don't import `next/*`. The package has to work in any React 19 app.
 - Types come from `vite-plugin-dts` using `tsconfig.build.json`, which leaves out tests and `src/test`. `src/css-modules.d.ts` types the `*.module.css` imports.
 - Stay on TypeScript 6.0. TypeScript 7 (the native compiler) breaks `typescript-eslint` (which supports versions below 6.1) and `vite-plugin-dts`.
+
+## Documentation and Storybook
+
+Each component's Docs page in Storybook is built from three sources by `apps/storybook/.storybook/DocsPage.tsx`:
+
+| Docs page section | Comes from                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------- |
+| Usage             | Generated: install, stylesheet, the import line and a Next.js note, read from `<Name>.tsx`. |
+| Guidelines        | `<Name>.md`, rendered as-is.                                                                |
+| Props, Stories    | `<Name>.stories.tsx` (Storybook autodocs).                                                  |
+
+Storybook reads the `.md` and `.tsx` files straight from `packages/ui`, so there's one copy of each. Don't copy docs into `apps/storybook`.
+
+### Rules for `<Name>.md`
+
+- **Audience:** designers and AI agents building UI. Leave out implementation details (exports, data attributes, CSS utilities, file internals). Mark anything you're unsure about as `TODO:` instead of guessing.
+- **Structure:** one `# Name` title, then `##` sections: Purpose (one line), When to use, When not to use, Props and variants (only ones that exist), Tokens used, Example. Optional sections (Anatomy, Writing guidance, Accessibility, Sources) go between them. The Docs page drops the `#` title and nests every `##` under its "Guidelines" heading, so don't add a second `#`.
+- **Plain Markdown only:** tables, lists and fenced code. No MDX, JSX or raw HTML, except a `<!-- prettier-ignore -->` line directly before a `tsx` code block, so Prettier doesn't add a stray `;` before JSX.
+- **Example:** copy it from a story. If the story changes, update the Example; if you change the Example, change the story too.
+- **Install and import:** don't write install or import instructions in the `.md`. The Docs page's Usage section already shows them, generated from the code.
+
+### When to update what
+
+| You changed…                                         | Also update                                                                                                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A component's props, variants, sizes, states, tokens | `<Name>.md` (Props and variants, Tokens used) and `<Name>.stories.tsx` (controls, a story for the new option).                                                                  |
+| `<Name>.md`                                          | Run `pnpm storybook` and check the component's Docs page renders the change (tables, lists, code). Then `pnpm format:check`.                                                    |
+| The Example in `<Name>.md`                           | The story it came from, so both stay the same.                                                                                                                                  |
+| A story used as an Example                           | The Example in `<Name>.md`.                                                                                                                                                     |
+| A component's exports                                | Keep them in one `export { … }` and one `export type { … }` at the end of `<Name>.tsx`: the Usage section's import line is read from those. Then `pnpm build` for `CATALOG.md`. |
+| The Docs page layout or sections                     | `apps/storybook/.storybook/DocsPage.tsx`, and this section of AGENTS.md.                                                                                                        |
+| A new component                                      | Add `<Name>.stories.tsx` and `<Name>.md`. Its Docs page picks them up automatically; no Storybook config change.                                                                |
+
+Before finishing, run `pnpm build-storybook` as well as the other checks.
+
+### Writing stories
+
+- Stories sit next to the component and use `@storybook/react-vite`. Title them `Components/<Name>`, matching the folder name, or the Docs page can't find the `.md` and source.
+- Follow the existing pattern: Playground, variant/size stories, States with `play` tests, and a Dark mode story (`globals: { theme: "dark" }`).
+- Use `satisfies Record<Variant, …>` lists so typecheck fails when a variant is added or removed without updating the stories.
+- In `play` tests, check state (`data-open`, `aria-expanded`, `aria-checked`), not visibility. Popups fade in, and browsers pause animations and `requestAnimationFrame` in hidden tabs. Query portalled content (Dialog, Select, Tooltip) with `screen`, not `canvas`.
+- Simulated key events don't trigger Base UI's focus-visible or arrow-to-select behaviour. Test those with hover or Space, and check real keyboard behaviour by hand.
 
 ## Consumers
 
