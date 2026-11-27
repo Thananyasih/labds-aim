@@ -1,0 +1,74 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer conventions. Base UI sets data-side on
+ * the popup and the arrow, and data-open / data-closed for the animations.
+ * The tooltip is inverted: foreground-coloured background, background text.
+ */
+
+/*
+ * Local copies of tw-animate-css's `enter` / `exit` keyframes.
+ * CSS Modules hashes the animation name that `animate-in` / `animate-out`
+ * emit (enter → Dialog-module__…__enter), so the global keyframes would never
+ * match. Declaring them here gives them the same hashed name.
+ */
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      )
+      rotate(var(--tw-enter-rotate, 0));
+    filter: blur(var(--tw-enter-blur, 0));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(
+        var(--tw-exit-translate-x, 0),
+        var(--tw-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1)
+      )
+      rotate(var(--tw-exit-rotate, 0));
+    filter: blur(var(--tw-exit-blur, 0));
+  }
+}
+
+@layer components {
+  .positioner {
+    @apply isolate z-50;
+  }
+
+  .content {
+    @apply z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-xl bg-foreground px-3 py-1.5 text-xs text-background;
+    @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95;
+    @apply data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+    @apply data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95;
+    @apply data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2;
+    @apply data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2;
+    @apply data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2;
+  }
+
+  .arrow {
+    @apply z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground;
+    @apply data-[side=bottom]:top-1 data-[side=top]:-bottom-2.5;
+    @apply data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:translate-x-[-1.5px] data-[side=left]:-translate-y-1/2;
+    @apply data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:translate-x-[1.5px] data-[side=right]:-translate-y-1/2;
+    @apply data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:translate-x-[-1.5px] data-[side=inline-start]:-translate-y-1/2;
+    @apply data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:translate-x-[1.5px] data-[side=inline-end]:-translate-y-1/2;
+  }
+}

@@ -1,0 +1,57 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer and `:global(.dark)` conventions.
+ * Base UI sets data-checked / data-unchecked / data-disabled on the root and
+ * the thumb; Switch.tsx renders data-size.
+ */
+
+@layer components {
+  .switch {
+    @apply relative inline-flex shrink-0 items-center rounded-full border-2 transition-all outline-none;
+    /* Larger, invisible hit area. */
+    @apply after:absolute after:-inset-x-3 after:-inset-y-2;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20;
+    @apply data-checked:border-primary data-checked:bg-primary;
+    @apply data-unchecked:border-transparent data-unchecked:bg-input/90;
+    @apply data-disabled:cursor-not-allowed data-disabled:opacity-50;
+
+    :global(.dark) &[aria-invalid="true"] {
+      @apply border-destructive/50 ring-destructive/40;
+    }
+  }
+
+  .switch[data-size="default"] {
+    @apply h-5 w-11;
+  }
+
+  .switch[data-size="sm"] {
+    @apply h-4 w-7;
+  }
+
+  .thumb {
+    @apply pointer-events-none block rounded-full bg-background bg-clip-padding shadow-sm ring-0 transition-transform;
+    @apply data-checked:translate-x-[calc(100%-8px)] data-unchecked:translate-x-0;
+
+    :global(.dark) & {
+      @apply bg-clip-border;
+    }
+
+    :global(.dark) &[data-checked] {
+      @apply bg-primary-foreground;
+    }
+
+    :global(.dark) &[data-unchecked] {
+      @apply bg-foreground;
+    }
+  }
+
+  .switch[data-size="default"] .thumb {
+    @apply h-4 w-6;
+  }
+
+  .switch[data-size="sm"] .thumb {
+    @apply h-3 w-4;
+  }
+}

@@ -1,0 +1,74 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer and `:global(.dark)` conventions.
+ * An icon (svg) as the alert's first child moves the title and description
+ * into a second column; an AlertAction reserves space on the right.
+ */
+
+@layer components {
+  .alert {
+    @apply relative grid w-full gap-0.5 rounded-2xl border px-4 py-3 text-left text-sm;
+
+    &:has(> [data-slot="alert-action"]) {
+      @apply pr-18;
+    }
+
+    &:has(> svg) {
+      @apply grid-cols-[auto_1fr] gap-x-2.5;
+    }
+
+    & > svg {
+      @apply row-span-2 translate-y-0.5 text-current;
+    }
+
+    & > svg:not([class*="size-"]) {
+      @apply size-4;
+    }
+  }
+
+  /* ---------- Variants ---------- */
+
+  .alert[data-variant="default"] {
+    @apply bg-card text-card-foreground;
+  }
+
+  .alert[data-variant="destructive"] {
+    @apply bg-card text-destructive;
+
+    & > .description {
+      @apply text-destructive/90;
+    }
+  }
+
+  /* ---------- Parts ---------- */
+
+  .title {
+    @apply font-medium;
+
+    & a {
+      @apply underline underline-offset-3 hover:text-foreground;
+    }
+  }
+
+  .alert:has(> svg) > .title,
+  .alert:has(> svg) > .description {
+    @apply col-start-2;
+  }
+
+  .description {
+    @apply text-sm text-balance text-muted-foreground md:text-pretty;
+
+    & a {
+      @apply underline underline-offset-3 hover:text-foreground;
+    }
+
+    & p:not(:last-child) {
+      @apply mb-4;
+    }
+  }
+
+  .action {
+    @apply absolute top-2.5 right-3;
+  }
+}

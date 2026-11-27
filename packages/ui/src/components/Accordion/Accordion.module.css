@@ -1,0 +1,64 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer conventions. Base UI sets data-open on
+ * open items, aria-expanded on the trigger, --accordion-panel-height on the
+ * panel, and data-starting-style / data-ending-style while it opens or closes.
+ */
+
+@layer components {
+  .accordion {
+    @apply flex w-full flex-col overflow-hidden rounded-2xl border;
+  }
+
+  .item {
+    @apply not-last:border-b data-open:bg-muted/50;
+  }
+
+  .header {
+    @apply flex;
+  }
+
+  .trigger {
+    @apply relative flex flex-1 items-start justify-between gap-6 border border-transparent p-4 text-left text-sm font-medium transition-all outline-none hover:underline;
+    @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
+    @apply aria-disabled:pointer-events-none aria-disabled:opacity-50;
+  }
+
+  .icon {
+    @apply pointer-events-none ml-auto size-4 shrink-0 text-muted-foreground;
+  }
+
+  .trigger[aria-expanded="true"] .iconClosed {
+    @apply hidden;
+  }
+
+  .iconOpen {
+    @apply hidden;
+  }
+
+  .trigger[aria-expanded="true"] .iconOpen {
+    @apply inline;
+  }
+
+  /*
+   * Height animation: Base UI measures the content into
+   * --accordion-panel-height and marks the start/end of the transition.
+   */
+  .panel {
+    @apply h-(--accordion-panel-height) overflow-hidden px-4 text-sm transition-[height] duration-200 ease-out;
+    @apply data-ending-style:h-0 data-starting-style:h-0;
+  }
+
+  .content {
+    @apply pt-0 pb-4;
+
+    & a {
+      @apply underline underline-offset-3 hover:text-foreground;
+    }
+
+    & p:not(:last-child) {
+      @apply mb-4;
+    }
+  }
+}
