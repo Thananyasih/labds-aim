@@ -15,6 +15,20 @@
 }
 
 /*
+ * Canvas behind every story: the theme background with a dot grid, so the
+ * preview area stands out from the page while components sit on the colour
+ * they are designed for. Docs pages: each story block (.docs-story, made
+ * .dark by CanvasTheme.tsx for dark-mode stories). Story view: the whole page.
+ */
+.docs-story,
+body:not(:has(.sbdocs)) {
+  background-color: var(--background);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--foreground);
+}
+
+/*
  * Guidelines on Docs pages (DocsPage.tsx). Tailwind's preflight removes list
  * markers, so restore them for the Markdown lists.
  */

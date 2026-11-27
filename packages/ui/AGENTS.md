@@ -110,7 +110,7 @@ Before finishing, run `pnpm build-storybook` as well as the other checks.
 ### Writing stories
 
 - Stories sit next to the component and use `@storybook/react-vite`. Title them `Components/<Name>`, matching the folder name, or the Docs page can't find the `.md` and source.
-- Follow the existing pattern: Playground, variant/size stories, States with `play` tests, and a Dark mode story (`globals: { theme: "dark" }`).
+- Follow the existing pattern: Playground, variant/size stories, States with `play` tests, and a Dark mode story (`globals: { theme: "dark" }`). The theme comes from the `theme` global (the toolbar's Light/Dark switcher, default light). `apps/storybook/.storybook/CanvasTheme.tsx` applies it: in story view it sets `.dark` on `<html>`; on Docs pages it sets `.dark` only on that story's canvas, so one dark story can't turn the whole page dark. Don't wrap stories in your own `dark` class, and don't toggle `<html>` from a story. Every canvas uses the `--background` token with a dot grid (`preview.css`); don't set story backgrounds by hand.
 - Use `satisfies Record<Variant, …>` lists so typecheck fails when a variant is added or removed without updating the stories.
 - In `play` tests, check state (`data-open`, `aria-expanded`, `aria-checked`), not visibility. Popups fade in, and browsers pause animations and `requestAnimationFrame` in hidden tabs. Query portalled content (Dialog, Select, Tooltip) with `screen`, not `canvas`.
 - Simulated key events don't trigger Base UI's focus-visible or arrow-to-select behaviour. Test those with hover or Space, and check real keyboard behaviour by hand.

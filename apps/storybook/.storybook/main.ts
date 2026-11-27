@@ -11,7 +11,7 @@ const config: StorybookConfig = {
   framework: "@storybook/react-vite",
   // Stories sit next to each component in packages/ui.
   stories: ["../../../packages/ui/src/**/*.stories.@(ts|tsx)"],
-  addons: ["@storybook/addon-docs", "@storybook/addon-themes"],
+  addons: ["@storybook/addon-docs"],
   staticDirs: ["../public"],
   async viteFinal(config) {
     // Compiles the @apply / @reference rules in the components' CSS Modules
