@@ -1,0 +1,88 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer conventions. The sheet slides in with
+ * CSS transitions: Base UI sets data-starting-style while it enters and
+ * data-ending-style while it leaves, so no keyframes are needed.
+ */
+
+@layer components {
+  .overlay {
+    @apply fixed inset-0 z-50 bg-black/30 transition-opacity duration-150;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply opacity-0;
+    }
+
+    @supports (backdrop-filter: blur(0)) {
+      @apply backdrop-blur-sm;
+    }
+  }
+
+  .content {
+    @apply fixed z-50 flex flex-col bg-popover bg-clip-padding text-sm text-popover-foreground shadow-xl transition duration-200 ease-in-out;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply opacity-0;
+    }
+  }
+
+  .content[data-side="right"] {
+    @apply inset-y-0 right-0 h-full w-3/4 border-l sm:max-w-sm;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply translate-x-10;
+    }
+  }
+
+  .content[data-side="left"] {
+    @apply inset-y-0 left-0 h-full w-3/4 border-r sm:max-w-sm;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply -translate-x-10;
+    }
+  }
+
+  .content[data-side="top"] {
+    @apply inset-x-0 top-0 h-auto border-b;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply -translate-y-10;
+    }
+  }
+
+  .content[data-side="bottom"] {
+    @apply inset-x-0 bottom-0 h-auto border-t;
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      @apply translate-y-10;
+    }
+  }
+
+  /* The X button rendered by SheetContent */
+  .close {
+    @apply absolute top-4 right-4 bg-secondary;
+  }
+
+  .header {
+    @apply flex flex-col gap-1.5 p-6;
+  }
+
+  .footer {
+    @apply mt-auto flex flex-col gap-2 p-6;
+  }
+
+  .title {
+    @apply font-heading text-base font-medium text-foreground;
+  }
+
+  .description {
+    @apply text-sm text-muted-foreground;
+  }
+}

@@ -1,0 +1,17 @@
+@reference "../../styles/build.css";
+
+/* See Button.module.css for the layer conventions. Base UI sets data-orientation. */
+
+@layer components {
+  .separator {
+    @apply shrink-0 bg-border;
+
+    &[data-orientation="horizontal"] {
+      @apply h-px w-full;
+    }
+
+    &[data-orientation="vertical"] {
+      @apply w-px self-stretch;
+    }
+  }
+}

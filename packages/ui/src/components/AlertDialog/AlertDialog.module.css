@@ -1,0 +1,130 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer and `:global(.dark)` conventions.
+ * size="sm" (data-size) keeps the content centred and puts the two buttons
+ * side by side. On wider screens the default size aligns text to the left
+ * and puts AlertDialogMedia (an icon) beside the title.
+ */
+
+/*
+ * Local copies of tw-animate-css's `enter` / `exit` keyframes.
+ * CSS Modules hashes the animation name that `animate-in` / `animate-out`
+ * emit (enter → Dialog-module__…__enter), so the global keyframes would never
+ * match. Declaring them here gives them the same hashed name.
+ */
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      )
+      rotate(var(--tw-enter-rotate, 0));
+    filter: blur(var(--tw-enter-blur, 0));
+  }
+}
+
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(
+        var(--tw-exit-translate-x, 0),
+        var(--tw-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1)
+      )
+      rotate(var(--tw-exit-rotate, 0));
+    filter: blur(var(--tw-exit-blur, 0));
+  }
+}
+@layer components {
+  .overlay {
+    @apply fixed inset-0 isolate z-50 bg-black/30 duration-100;
+    @apply data-open:animate-in data-open:fade-in-0;
+    @apply data-closed:animate-out data-closed:fade-out-0;
+
+    @supports (backdrop-filter: blur(0)) {
+      @apply backdrop-blur-sm;
+    }
+  }
+
+  .content {
+    @apply fixed top-1/2 left-1/2 z-50 grid w-full max-w-xs -translate-x-1/2 -translate-y-1/2 gap-6 rounded-4xl bg-popover p-6 text-popover-foreground shadow-xl ring-1 ring-foreground/5 duration-100 outline-none;
+    @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95;
+    @apply data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
+
+    &[data-size="default"] {
+      @apply sm:max-w-md;
+    }
+
+    :global(.dark) & {
+      @apply ring-foreground/10;
+    }
+  }
+
+  .header {
+    @apply grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center;
+
+    &:has([data-slot="alert-dialog-media"]) {
+      @apply grid-rows-[auto_auto_1fr] gap-x-6;
+    }
+  }
+
+  .footer {
+    @apply flex flex-col-reverse gap-2 sm:flex-row sm:justify-end;
+  }
+
+  .content[data-size="sm"] .footer {
+    @apply grid grid-cols-2;
+  }
+
+  .media {
+    @apply mb-2 inline-flex size-16 items-center justify-center rounded-full bg-muted;
+
+    & > svg:not([class*="size-"]) {
+      @apply size-8;
+    }
+  }
+
+  .title {
+    @apply font-heading text-lg font-medium;
+  }
+
+  .description {
+    @apply text-sm text-balance text-muted-foreground md:text-pretty;
+
+    & > a {
+      @apply underline underline-offset-3 hover:text-foreground;
+    }
+  }
+
+  /* Default size on wider screens: left-aligned, media beside the text. */
+  @media (width >= 40rem) {
+    .content[data-size="default"] .header {
+      @apply place-items-start text-left;
+
+      &:has([data-slot="alert-dialog-media"]) {
+        @apply grid-rows-[auto_1fr];
+      }
+    }
+
+    .content[data-size="default"] .media {
+      @apply row-span-2;
+    }
+
+    .content[data-size="default"]:has([data-slot="alert-dialog-media"]) .title {
+      @apply col-start-2;
+    }
+  }
+}

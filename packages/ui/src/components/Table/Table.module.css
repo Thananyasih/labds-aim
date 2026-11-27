@@ -1,0 +1,66 @@
+@reference "../../styles/build.css";
+
+/*
+ * See Button.module.css for the layer conventions. The container scrolls
+ * sideways when the table is wider than its parent. A row with
+ * data-state="selected" is highlighted.
+ */
+
+@layer components {
+  .container {
+    @apply relative w-full overflow-x-auto;
+  }
+
+  .table {
+    @apply w-full caption-bottom text-sm;
+  }
+
+  .header tr {
+    @apply border-b;
+  }
+
+  .body tr:last-child {
+    @apply border-0;
+  }
+
+  .footer {
+    @apply border-t bg-muted/50 font-medium;
+
+    & > tr:last-child {
+      @apply border-b-0;
+    }
+  }
+
+  .row {
+    @apply border-b transition-colors hover:bg-muted/50;
+
+    &:has([aria-expanded="true"]),
+    &[data-state="selected"] {
+      @apply bg-muted/50;
+    }
+
+    &[data-state="selected"] {
+      @apply bg-muted;
+    }
+  }
+
+  .head {
+    @apply h-12 px-3 text-left align-middle font-medium whitespace-nowrap text-foreground;
+
+    &:has([role="checkbox"]) {
+      @apply pr-0;
+    }
+  }
+
+  .cell {
+    @apply p-3 align-middle whitespace-nowrap;
+
+    &:has([role="checkbox"]) {
+      @apply pr-0;
+    }
+  }
+
+  .caption {
+    @apply mt-4 text-sm text-muted-foreground;
+  }
+}
