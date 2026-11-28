@@ -1,0 +1,123 @@
+# Builds a beta snapshot of @aimthyy/lab-ds after CI passes on a push to
+# develop, and uploads the packed .tgz as a workflow artifact. It never
+# publishes, commits or pushes: the owner publishes by hand (see RELEASING.md).
+#
+# workflow_run only fires for workflow files on the default branch, so this
+# runs once the file is merged to main.
+name: Beta snapshot
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [develop]
+
+concurrency:
+  group: beta-snapshot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    name: Build beta snapshot
+    # Only a successful CI run for a push to develop in this repository.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The exact commit CI checked. No push credentials are kept, so the
+      # snapshot edits below can't reach Git.
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Check for pending changesets
+        id: pending
+        run: |
+          count=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" -eq 0 ]; then
+            echo "::notice::No pending changesets; skipping the beta snapshot."
+          else
+            echo "Found $count pending changeset(s)."
+          fi
+
+      # Reads the version from "packageManager" in package.json (pnpm@10.18.0).
+      - name: Set up pnpm
+        if: steps.pending.outputs.count != '0'
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js 24 (LTS)
+        if: steps.pending.outputs.count != '0'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.pending.outputs.count != '0'
+        run: pnpm install --frozen-lockfile
+
+      # Temporary, in this checkout only: base the snapshot on the version the
+      # changesets calculate (e.g. 1.0.1) and suffix it with beta.<run number>.
+      - name: Configure snapshot versioning
+        if: steps.pending.outputs.count != '0'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = ".changeset/config.json";
+            const config = JSON.parse(fs.readFileSync(file, "utf8"));
+            config.snapshot = {
+              ...config.snapshot,
+              useCalculatedVersion: true,
+              prereleaseTemplate: "{tag}." + process.env.GITHUB_RUN_NUMBER,
+            };
+            fs.writeFileSync(file, JSON.stringify(config, null, 2) + "\n");
+          '
+          cat .changeset/config.json
+
+      - name: Version the snapshot
+        if: steps.pending.outputs.count != '0'
+        run: npx changeset version --snapshot beta
+
+      - name: Verify the snapshot version
+        if: steps.pending.outputs.count != '0'
+        id: version
+        run: |
+          version=$(node -p 'require("./packages/ui/package.json").version')
+          echo "Snapshot version: $version"
+          if ! echo "$version" | grep -Eq "^[0-9]+\.[0-9]+\.[0-9]+-beta\.${GITHUB_RUN_NUMBER}$"; then
+            echo "::error::Expected x.y.z-beta.${GITHUB_RUN_NUMBER}, got $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build the library
+        if: steps.pending.outputs.count != '0'
+        run: pnpm build
+
+      - name: Pack the tarball
+        if: steps.pending.outputs.count != '0'
+        id: pack
+        working-directory: packages/ui
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          file=$(npm pack --pack-destination "$RUNNER_TEMP/pack" --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s)[0].filename))')
+          echo "Packed $file"
+          echo "path=$RUNNER_TEMP/pack/$file" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the tarball
+        if: steps.pending.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-ds-${{ steps.version.outputs.version }}
+          path: ${{ steps.pack.outputs.path }}
+          if-no-files-found: error
+          retention-days: 30

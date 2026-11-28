@@ -12,9 +12,11 @@
     "format:check": "prettier --check .",
     "pack:dry": "pnpm --filter @aimthyy/lab-ds pack:dry",
     "storybook": "pnpm --filter @aimthyy/lab-ds-storybook storybook",
-    "build-storybook": "pnpm --filter @aimthyy/lab-ds-storybook build-storybook"
+    "build-storybook": "pnpm --filter @aimthyy/lab-ds-storybook build-storybook",
+    "changeset": "changeset"
   },
   "devDependencies": {
+    "@changesets/cli": "3.0.3",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
