@@ -1,4 +1,4 @@
-# @thananyasih/lab-ds
+# @aimthyy/lab-ds
 
 A React design system with 25 accessible components, built on [Base UI](https://base-ui.com) primitives, styled in the shadcn/ui `base-luma` look, and themed with Tailwind CSS v4 tokens. Light and dark mode are included.
 
@@ -7,10 +7,10 @@ Works in any React 19 app. In Next.js App Router, components can be imported fro
 ## Install
 
 ```bash
-npm install @thananyasih/lab-ds
+npm install @aimthyy/lab-ds
 ```
 
-or `pnpm add @thananyasih/lab-ds`, or `yarn add @thananyasih/lab-ds`.
+or `pnpm add @aimthyy/lab-ds`, or `yarn add @aimthyy/lab-ds`.
 
 Peer dependencies, which your app provides: `react` 19, `react-dom` 19 and `tailwindcss` 4.
 
@@ -20,10 +20,10 @@ Once per app, in the CSS file that imports Tailwind (in Next.js, `app/globals.cs
 
 ```css
 @import "tailwindcss";
-@import "@thananyasih/lab-ds/styles.css";
+@import "@aimthyy/lab-ds/styles.css";
 
 /* Let Tailwind find the few utility classes used inside the package (e.g. sr-only) */
-@source "../node_modules/@thananyasih/lab-ds/dist";
+@source "../node_modules/@aimthyy/lab-ds/dist";
 ```
 
 Adjust the `@source` path so it's relative to that CSS file.
@@ -34,7 +34,7 @@ Adjust the `@source` path so it's relative to that CSS file.
 - the semantic Tailwind utilities built from them, such as `bg-primary`, `text-muted-foreground` and `rounded-4xl`;
 - the compiled styles of every component.
 
-To theme your own UI with the tokens but not load the component styles, import `@thananyasih/lab-ds/tokens.css` instead.
+To theme your own UI with the tokens but not load the component styles, import `@aimthyy/lab-ds/tokens.css` instead.
 
 **Font:** components use `var(--font-sans)`. Define it, for example with `next/font`:
 
@@ -74,7 +74,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@thananyasih/lab-ds"
+} from "@aimthyy/lab-ds"
 
 export function EditProfile() {
   return (
@@ -107,7 +107,7 @@ export function EditProfile() {
 
 - **Compose with `render`, not `asChild`.** Base UI parts take a `render` prop to swap the element, as `DialogTrigger` does above.
 - **Override with `className`.** Tailwind utilities passed through `className` win over a component's own styles.
-- **Types are exported alongside each component**, e.g. `import type { ButtonProps, ButtonVariant } from "@thananyasih/lab-ds"`.
+- **Types are exported alongside each component**, e.g. `import type { ButtonProps, ButtonVariant } from "@aimthyy/lab-ds"`.
 - **Import from the package root only**, never from files inside `dist/`.
 
 ## Components

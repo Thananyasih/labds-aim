@@ -38,7 +38,7 @@ importers:
 
   apps/storybook:
     dependencies:
-      '@thananyasih/lab-ds':
+      '@aimthyy/lab-ds':
         specifier: workspace:*
         version: link:../../packages/ui
       react:

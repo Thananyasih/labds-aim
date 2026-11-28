@@ -20,7 +20,7 @@ const config: StorybookConfig = {
     // Load the library from source (not dist) so edits hot-reload without a build.
     config.resolve ??= {}
     config.resolve.alias = [
-      { find: /^@thananyasih\/lab-ds$/, replacement: `${uiSrc}index.ts` },
+      { find: /^@aimthyy\/lab-ds$/, replacement: `${uiSrc}index.ts` },
       ...(Array.isArray(config.resolve.alias) ? config.resolve.alias : []),
     ]
     // Components keep "use client" for Next.js; it means nothing in the

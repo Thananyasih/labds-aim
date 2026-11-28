@@ -68,7 +68,7 @@ From the "With Icons" story:
 <!-- prettier-ignore -->
 ```tsx
 import { CheckIcon, ClockIcon, XIcon } from "lucide-react"
-import { Badge } from "@thananyasih/lab-ds"
+import { Badge } from "@aimthyy/lab-ds"
 
 <div className="flex flex-wrap items-center gap-2">
   <Badge>

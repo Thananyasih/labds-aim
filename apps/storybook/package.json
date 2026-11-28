@@ -1,5 +1,5 @@
 {
-  "name": "@thananyasih/lab-ds-storybook",
+  "name": "@aimthyy/lab-ds-storybook",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@thananyasih/lab-ds": "workspace:*",
+    "@aimthyy/lab-ds": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

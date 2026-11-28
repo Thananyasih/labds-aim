@@ -12,7 +12,7 @@ import {
   useOf,
 } from "@storybook/addon-docs/blocks"
 
-const PACKAGE = "@thananyasih/lab-ds"
+const PACKAGE = "@aimthyy/lab-ds"
 
 const COMPONENTS = "../../../packages/ui/src/components"
 
@@ -85,11 +85,6 @@ function Usage() {
         <code>react-dom</code> 19 and <code>tailwindcss</code> 4.
       </p>
       <Source language="bash" dark code={`pnpm add ${PACKAGE}`} />
-      <p>
-        {/* TODO: remove once the package is published. */}
-        The package isn&apos;t on npm yet: publishing is planned for Week 4.
-        Until then, apps install it from this repository as a local dependency.
-      </p>
 
       <Subheading>2. Add the stylesheet</Subheading>
       <p>

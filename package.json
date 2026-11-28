@@ -4,15 +4,15 @@
   "type": "module",
   "packageManager": "pnpm@10.18.0",
   "scripts": {
-    "build": "pnpm --filter @thananyasih/lab-ds build",
+    "build": "pnpm --filter @aimthyy/lab-ds build",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
-    "test": "pnpm --filter @thananyasih/lab-ds test",
+    "test": "pnpm --filter @aimthyy/lab-ds test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "pack:dry": "pnpm --filter @thananyasih/lab-ds pack:dry",
-    "storybook": "pnpm --filter @thananyasih/lab-ds-storybook storybook",
-    "build-storybook": "pnpm --filter @thananyasih/lab-ds-storybook build-storybook"
+    "pack:dry": "pnpm --filter @aimthyy/lab-ds pack:dry",
+    "storybook": "pnpm --filter @aimthyy/lab-ds-storybook storybook",
+    "build-storybook": "pnpm --filter @aimthyy/lab-ds-storybook build-storybook"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
