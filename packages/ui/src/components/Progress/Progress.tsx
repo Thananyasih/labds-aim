@@ -5,12 +5,9 @@ import { cn } from "cn"
 
 import styles from "./Progress.module.css"
 
-function Progress({
-  className,
-  children,
-  value,
-  ...props
-}: ProgressPrimitive.Root.Props) {
+type ProgressProps = ProgressPrimitive.Root.Props
+
+function Progress({ className, children, value, ...props }: ProgressProps) {
   return (
     <ProgressPrimitive.Root
       value={value}
@@ -76,3 +73,4 @@ export {
   ProgressTrack,
   ProgressValue,
 }
+export type { ProgressProps }

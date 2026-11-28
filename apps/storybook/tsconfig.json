@@ -12,7 +12,7 @@
     "types": ["node", "vite/client"],
     "noEmit": true,
     "paths": {
-      "@thananya/lab-ds": ["../../packages/ui/src/index.ts"]
+      "@thananyasih/lab-ds": ["../../packages/ui/src/index.ts"]
     }
   },
   "include": [".storybook", "../../packages/ui/src/css-modules.d.ts"]

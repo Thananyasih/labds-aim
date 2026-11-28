@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 ## What this is
 
-`@thananya/lab-ds` is the design system: tokens and components live here, and this repo is their single source of truth. It will go to the public npm registry (npmjs.com) under the MIT license. **Publishing is planned for Week 4; don't publish before then.** Its main consumers are Next.js (App Router) apps, but the package has no Next.js dependency and is built with Vite.
+`@thananyasih/lab-ds` is the design system: tokens and components live here, and this repo is their single source of truth. It will go to the public npm registry (npmjs.com) under the MIT license. **Publishing is planned for Week 4; don't publish before then.** Its main consumers are Next.js (App Router) apps, but the package has no Next.js dependency and is built with Vite.
 
 The first consumer is the DSAI-adv Next.js app (`~/Desktop/DSwithAI/DSAI-adv`). It installs this repo as a local `file:` dependency and has no component copies of its own; see "Consumers" below. Storybook lives in `apps/storybook`; see "Documentation and Storybook" below.
 
@@ -64,7 +64,7 @@ Run these from the repo root. pnpm is pinned in `packageManager` and is also a r
 
 - `src/styles/tokens.css`: the design tokens (`:root`, `.dark`, `@theme inline`, the `dark` custom variant and the base layer), copied from the app's `globals.css`. It ships **raw** and the consumer's Tailwind compiles it, so it must never `@import "tailwindcss"`. A new token needs a raw variable in both `:root` and `.dark`, plus an `@theme inline` mapping. This is the only copy of the tokens: consumer apps import them through `styles.css`.
 - `src/styles/build.css`: **build-time only**. Every module does `@reference "../../styles/build.css"`. It pulls in Tailwind with `theme(inline)`, `tw-animate-css`, `shadcn/tailwind.css` (the `data-open:`/`data-closed:` variants) and the tokens. Because of `theme(inline)`, the compiled CSS contains literal values instead of `var(--spacing)` etc., so it only depends on our tokens, `--font-sans` and Tailwind's `--tw-*` internals.
-- `src/styles/styles.css`: the **public stylesheet** (`@thananya/lab-ds/styles.css`). It imports `./tokens.css` and `./components.css`. Those resolve only in `dist/`, where `vite build` writes `components.css` and the build script copies the other two.
+- `src/styles/styles.css`: the **public stylesheet** (`@thananyasih/lab-ds/styles.css`). It imports `./tokens.css` and `./components.css`. Those resolve only in `dist/`, where `vite build` writes `components.css` and the build script copies the other two.
 
 ### Packaging rules
 
@@ -121,7 +121,7 @@ Before finishing, run `pnpm build-storybook` as well as the other checks.
 
 ## Consumers
 
-DSAI-adv (`~/Desktop/DSwithAI/DSAI-adv`) depends on `"@thananya/lab-ds": "file:../../labds-aim"`, with `install-links=true` in its `.npmrc`. npm therefore installs a **copy** of this package (only `files`, i.e. `dist/`), and its dependencies resolve from the app. A symlink would load this repo's own `node_modules/react` alongside the app's and break hooks ("invalid hook call").
+DSAI-adv (`~/Desktop/DSwithAI/DSAI-adv`) depends on `"@thananyasih/lab-ds": "file:../../labds-aim/packages/ui"`, with `install-links=true` in its `.npmrc`. npm therefore installs a **copy** of this package (only `files`, i.e. `dist/`), and its dependencies resolve from the app. A symlink would load this repo's own `node_modules/react` alongside the app's and break hooks ("invalid hook call").
 
 A copy doesn't update itself. After changing anything here, run `npm run ds:update` in DSAI-adv: it runs `pnpm build` here, removes the old copy, and reinstalls. A plain `npm install` there keeps the stale copy. Restart DSAI-adv's dev server if it doesn't pick up the change.
 

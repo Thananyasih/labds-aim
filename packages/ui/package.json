@@ -1,6 +1,6 @@
 {
-  "name": "@thananya/lab-ds",
-  "version": "0.0.0",
+  "name": "@thananyasih/lab-ds",
+  "version": "1.0.0",
   "description": "React + TypeScript design system built on shadcn/ui (base-luma), Base UI and Tailwind CSS v4.",
   "license": "MIT",
   "type": "module",
@@ -20,6 +20,7 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
     "./package.json": "./package.json"
   },
   "publishConfig": {

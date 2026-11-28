@@ -1,5 +1,5 @@
 /*
- * Public stylesheet: `@import "@thananya/lab-ds/styles.css"` after
+ * Public stylesheet: `@import "@thananyasih/lab-ds/styles.css"` after
  * `@import "tailwindcss"` in the consuming app.
  *
  * tokens.css is raw (compiled by the consumer's Tailwind); components.css is

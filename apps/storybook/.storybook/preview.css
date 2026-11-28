@@ -1,6 +1,6 @@
 /*
  * Storybook only. Mirrors a consuming app: Tailwind, then the package's raw
- * tokens (in dist they ship inside @thananya/lab-ds/styles.css). Component
+ * tokens (in dist they ship inside @thananyasih/lab-ds/styles.css). Component
  * styles come from their CSS Modules, compiled from source by Vite. Utilities
  * are generated for the stories so `className` overrides can be checked.
  */

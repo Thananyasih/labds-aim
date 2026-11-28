@@ -12,7 +12,7 @@ import {
   useOf,
 } from "@storybook/addon-docs/blocks"
 
-const PACKAGE = "@thananya/lab-ds"
+const PACKAGE = "@thananyasih/lab-ds"
 
 const COMPONENTS = "../../../packages/ui/src/components"
 

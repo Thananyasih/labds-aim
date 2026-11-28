@@ -6,7 +6,9 @@ import { cn } from "cn"
 
 import styles from "./Popover.module.css"
 
-function Popover({ ...props }: PopoverPrimitive.Root.Props) {
+type PopoverProps = PopoverPrimitive.Root.Props
+
+function Popover({ ...props }: PopoverProps) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
 }
 
@@ -93,4 +95,4 @@ export {
   PopoverTitle,
   PopoverTrigger,
 }
-export type { PopoverContentProps }
+export type { PopoverContentProps, PopoverProps }

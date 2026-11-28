@@ -1,6 +1,4 @@
 // Public API. Anything not exported here is private; changes here are semver-relevant.
-export { cn } from "./lib/utils"
-
 export * from "./components/Accordion"
 export * from "./components/Alert"
 export * from "./components/AlertDialog"

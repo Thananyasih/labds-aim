@@ -3,7 +3,7 @@
 Triggers an action. Built on [Base UI Button](https://base-ui.com/react/components/button) and renders a `<button>` by default.
 
 ```tsx
-import { Button } from "@thananya/lab-ds"
+import { Button } from "@thananyasih/lab-ds"
 ```
 
 Not a client component (no `"use client"`), so you can render it directly from a Next.js Server Component. Event handlers like `onClick` still need a Client Component.
