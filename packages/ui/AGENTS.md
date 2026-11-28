@@ -119,6 +119,14 @@ Before finishing, run `pnpm build-storybook` as well as the other checks.
 - In `play` tests, check state (`data-open`, `aria-expanded`, `aria-checked`), not visibility. Popups fade in, and browsers pause animations and `requestAnimationFrame` in hidden tabs. Query portalled content (Dialog, Select, Tooltip) with `screen`, not `canvas`.
 - Simulated key events don't trigger Base UI's focus-visible or arrow-to-select behaviour. Test those with hover or Space, and check real keyboard behaviour by hand.
 
+## Branches and merging
+
+`main` and `develop` are protected by GitHub rulesets, with no bypass for anyone, admins included. Never push to them directly, force-push or delete them. Work on a feature branch and open a pull request into `develop` (or into `main` for a release). A PR can merge only when:
+
+- the **Check components** CI job (`.github/workflows/ci.yml`) has passed;
+- the branch is up to date with its target;
+- every review conversation is resolved.
+
 ## Consumers
 
 DSAI-adv (`~/Desktop/DSwithAI/DSAI-adv`) depends on `"@aimthyy/lab-ds": "file:../../labds-aim/packages/ui"`, with `install-links=true` in its `.npmrc`. npm therefore installs a **copy** of this package (only `files`, i.e. `dist/`), and its dependencies resolve from the app. A symlink would load this repo's own `node_modules/react` alongside the app's and break hooks ("invalid hook call").
