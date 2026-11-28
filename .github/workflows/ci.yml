@@ -1,0 +1,64 @@
+# Checks every pull request to main (and main itself after a merge or push)
+# before components ship: types, lint, formatting, unit tests, the library
+# build, and that the committed CATALOG.md matches the build.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A new push to the same PR cancels the run that's still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check components
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      # Reads the version from "packageManager" in package.json (pnpm@10.18.0).
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js 24 (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check (library and Storybook)
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build the library
+        run: pnpm build
+
+      # `pnpm build` rewrites packages/ui/CATALOG.md. If it changed, the PR
+      # forgot to commit the rebuilt catalog (see packages/ui/AGENTS.md).
+      - name: Check CATALOG.md is up to date
+        run: |
+          if ! git diff --exit-code -- packages/ui/CATALOG.md; then
+            echo "::error file=packages/ui/CATALOG.md::CATALOG.md is out of date. Run 'npm run build' and commit packages/ui/CATALOG.md."
+            exit 1
+          fi
