@@ -61,4 +61,13 @@
       @apply mb-4;
     }
   }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .trigger,
+    .panel {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }

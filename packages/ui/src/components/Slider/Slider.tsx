@@ -5,20 +5,27 @@ import { cn } from "cn"
 
 import styles from "./Slider.module.css"
 
+type SliderProps = SliderPrimitive.Root.Props &
+  Pick<SliderPrimitive.Thumb.Props, "getAriaLabel" | "getAriaValueText">
+
 function Slider({
   className,
   defaultValue,
   value,
   min = 0,
   max = 100,
+  getAriaLabel,
+  getAriaValueText,
+  "aria-label": ariaLabel,
   ...props
-}: SliderPrimitive.Root.Props) {
-  // One thumb per value: pass an array (e.g. [20, 80]) for a range.
+}: SliderProps) {
+  // One thumb per value: pass an array (e.g. [20, 80]) for a range. With no
+  // value, show a single thumb at `min`.
   const values = Array.isArray(value)
     ? value
     : Array.isArray(defaultValue)
       ? defaultValue
-      : [min, max]
+      : [min]
 
   return (
     <SliderPrimitive.Root
@@ -45,6 +52,11 @@ function Slider({
           <SliderPrimitive.Thumb
             data-slot="slider-thumb"
             key={index}
+            // Each thumb's <input> is what screen readers focus, so it needs
+            // the name: getAriaLabel(index) for ranges, else the aria-label.
+            aria-label={getAriaLabel ? undefined : ariaLabel}
+            getAriaLabel={getAriaLabel}
+            getAriaValueText={getAriaValueText}
             className={styles.thumb}
           />
         ))}
@@ -54,3 +66,4 @@ function Slider({
 }
 
 export { Slider }
+export type { SliderProps }

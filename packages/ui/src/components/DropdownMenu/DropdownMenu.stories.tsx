@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
+import {
+  LogOutIcon,
+  MoreHorizontalIcon,
+  SettingsIcon,
+  UserIcon,
+} from "lucide-react"
 import { useState } from "react"
 import { expect, screen, waitFor } from "storybook/test"
 
@@ -182,5 +187,30 @@ export const SelectItem: Story = {
     await waitFor(() =>
       expect(trigger).toHaveAttribute("aria-expanded", "false")
     )
+  },
+}
+
+/** An icon-only trigger has no visible text, so it needs an `aria-label`. */
+export const IconOnlyTrigger: Story = {
+  render: (args) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label="Project actions"
+        render={<Button variant="ghost" size="icon" />}
+      >
+        <MoreHorizontalIcon />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent {...args}>
+        <DropdownMenuItem>Rename</DropdownMenuItem>
+        <DropdownMenuItem>Duplicate</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("button", { name: "Project actions" })
+    ).toBeInTheDocument()
   },
 }

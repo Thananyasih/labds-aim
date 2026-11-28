@@ -27,7 +27,7 @@ The Skeleton has no size or shape of its own. Set them with `className`, matchin
 
 Shapes to match: text lines (`h-4`, varied widths), avatars (`rounded-full`), images (`rounded-3xl`).
 
-TODO: screen readers aren't told that content is loading. Mark the loading region (for example with `aria-busy`) where it matters.
+Screen readers skip the Skeleton itself (it's hidden from them). Put `aria-busy="true"` on the region that will hold the content, and remove it when the content arrives.
 
 ## Tokens used
 
@@ -42,7 +42,7 @@ From the "ProfileRow" story:
 
 <!-- prettier-ignore -->
 ```tsx
-<div className="flex items-center gap-4">
+<div aria-busy="true" className="flex items-center gap-4">
   <Skeleton className="size-12 rounded-full" />
   <div className="grid gap-2">
     <Skeleton className="h-4 w-48" />

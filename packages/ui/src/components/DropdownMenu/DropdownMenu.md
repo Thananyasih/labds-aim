@@ -42,7 +42,7 @@ The menu is at least 192px wide, or as wide as the trigger.
 
 Arrow keys move between items, Enter runs one, Escape closes. Put destructive items last, after a separator.
 
-Writing: start items with a verb ("Copy link", "Sign out"). Shortcuts only describe keys; they don't add them.
+Writing: start items with a verb ("Copy link", "Sign out"). Shortcuts only describe keys; they don't add them. An icon-only trigger (such as ⋯) needs an `aria-label`, e.g. "Project actions". Checkbox and radio items close the menu when chosen; set `closeOnClick={false}` to keep it open.
 
 ## Tokens used
 

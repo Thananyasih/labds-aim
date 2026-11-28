@@ -52,7 +52,7 @@
   /* ---------- Trigger ---------- */
 
   .trigger {
-    @apply flex w-fit items-center justify-between gap-1.5 rounded-3xl border border-transparent bg-input/50 px-3 py-2 text-sm whitespace-nowrap transition-[color,box-shadow,background-color] outline-none;
+    @apply flex w-fit items-center justify-between gap-1.5 rounded-3xl border border-control-border bg-input/50 px-3 py-2 text-sm whitespace-nowrap transition-[color,box-shadow,background-color] outline-none;
     @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
     @apply disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50;
     @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20;
@@ -164,5 +164,13 @@
 
   .scrollDown {
     @apply bottom-0;
+  }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .content {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

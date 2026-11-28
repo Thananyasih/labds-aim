@@ -4,7 +4,7 @@
 
 @layer components {
   .input {
-    @apply h-9 w-full min-w-0 rounded-3xl border border-transparent bg-input/50 px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none md:text-sm;
+    @apply h-9 w-full min-w-0 rounded-3xl border border-control-border bg-input/50 px-3 py-1 text-base transition-[color,box-shadow,background-color] outline-none md:text-sm;
     @apply placeholder:text-muted-foreground;
     @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
     @apply disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;

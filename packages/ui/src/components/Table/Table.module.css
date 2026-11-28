@@ -8,7 +8,8 @@
 
 @layer components {
   .container {
-    @apply relative w-full overflow-x-auto;
+    @apply relative w-full overflow-x-auto rounded-lg outline-none;
+    @apply focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring;
   }
 
   .table {
@@ -34,12 +35,12 @@
   .row {
     @apply border-b transition-colors hover:bg-muted/50;
 
-    &:has([aria-expanded="true"]),
-    &[data-state="selected"] {
+    &:has([aria-expanded="true"]) {
       @apply bg-muted/50;
     }
 
-    &[data-state="selected"] {
+    &[data-state="selected"],
+    &[aria-selected="true"] {
       @apply bg-muted;
     }
   }

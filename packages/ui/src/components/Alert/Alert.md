@@ -35,11 +35,11 @@ The alert fills its container's width.
 | `variant`   | `default`, `destructive` | `default` | `default`: neutral card colours. `destructive`: red text for errors. |
 | `className` | Extra styles             | –         | One-off overrides.                                                   |
 
-Screen readers announce an Alert as soon as it appears (it has the alert role). Only add it to the page when the message is new or urgent. TODO: there's no quieter variant for messages that shouldn't interrupt.
+Screen readers announce an Alert as soon as it appears (it has the alert role by default). For a message that shouldn't interrupt, such as a notice already on the page when it loads, set `role="status"`.
 
 TODO: only two variants exist. There are no success, warning or info colours yet.
 
-Writing: title says what happened ("Payment failed"); description says what to do ("Check its details and try again"). Don't rely on red alone; the words should make the severity clear.
+Writing: title says what happened ("Payment failed"); description says what to do ("Check its details and try again"). Don't rely on red alone: give destructive alerts an icon and a title that names the problem.
 
 ## Tokens used
 

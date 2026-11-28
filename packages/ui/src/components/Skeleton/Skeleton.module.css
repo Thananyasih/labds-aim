@@ -16,4 +16,12 @@
   .skeleton {
     @apply animate-pulse rounded-2xl bg-muted;
   }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }

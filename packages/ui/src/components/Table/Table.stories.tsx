@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect } from "storybook/test"
+import { expect, waitFor } from "storybook/test"
 
 import { Badge } from "../Badge"
 import {
@@ -76,6 +76,10 @@ export const Playground: Story = {
     await expect(table).toHaveAccessibleName("Recent invoices")
     // 1 header row + 3 body rows + 1 footer row
     await expect(canvas.getAllByRole("row")).toHaveLength(5)
+    // Column headers carry scope="col" by default.
+    await expect(
+      canvas.getByRole("columnheader", { name: "Invoice" })
+    ).toHaveAttribute("scope", "col")
   },
 }
 
@@ -106,4 +110,24 @@ export const SelectedRow: Story = {
 
 export const DarkMode: Story = {
   globals: { theme: "dark" },
+}
+
+/**
+ * Narrower than the table, so the container scrolls sideways. It becomes
+ * focusable then, so keyboard users can scroll it with the arrow keys.
+ */
+export const Scrolling: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-64">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const container = canvasElement.querySelector(
+      "[data-slot='table-container']"
+    )
+    await waitFor(() => expect(container).toHaveAttribute("tabindex", "0"))
+  },
 }

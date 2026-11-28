@@ -32,7 +32,7 @@ The bar fills its container's width.
 | `min`, `max` | Numbers          | 0, 100  | The range of `value`.                   |
 | `className`  | Extra styles     | –       | One-off overrides.                      |
 
-Without a ProgressLabel, give the bar an `aria-label` so screen readers can say what it's for.
+Without a ProgressLabel, give the bar an `aria-label` so screen readers can say what it's for. With `value={null}`, a short bar slides across the track (it stays still when the device asks for reduced motion). Use `getAriaValueText` when the number needs words, e.g. "3 of 10 files".
 
 ## Tokens used
 

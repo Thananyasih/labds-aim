@@ -27,7 +27,7 @@ A container that groups related content and actions about one subject, such as a
 5. **CardContent:** the main content.
 6. Optional **CardFooter:** buttons or a summary at the bottom.
 
-An image as the card's first child goes edge to edge at the top.
+An image as the card's first child goes edge to edge at the top. Give it `alt` text, or `alt=""` if it's only decoration.
 
 ## Props and variants
 
@@ -37,6 +37,10 @@ The card fills its container's width.
 | ----------- | --------------- | --------- | ---------------------------------------------- |
 | `size`      | `default`, `sm` | `default` | `sm` uses less padding (16px instead of 24px). |
 | `className` | Extra styles    | –         | One-off overrides.                             |
+
+CardTitle is a plain block by default. Make it a real heading with `render={<h3 />}` (or the level that fits the page), so screen reader users can jump between cards.
+
+A clickable card: put one real link or button in it (usually on the title) instead of making the whole box clickable.
 
 A divider under the header or above the footer: add `border-b` to CardHeader or `border-t` to CardFooter; the spacing adjusts to match.
 
@@ -58,7 +62,7 @@ From the "WithAction" story:
 ```tsx
 <Card>
   <CardHeader>
-    <CardTitle>Invoice #1042</CardTitle>
+    <CardTitle render={<h3 />}>Invoice #1042</CardTitle>
     <CardDescription>Due 12 December</CardDescription>
     <CardAction>
       <Badge variant="secondary">Unpaid</Badge>

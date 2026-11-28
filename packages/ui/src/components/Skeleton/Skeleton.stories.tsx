@@ -24,13 +24,18 @@ export const Playground: Story = {
   play: async ({ canvasElement }) => {
     const skeleton = canvasElement.querySelector("[data-slot='skeleton']")
     await expect(skeleton).toBeInTheDocument()
+    // Empty placeholder: hidden from screen readers.
+    await expect(skeleton).toHaveAttribute("aria-hidden", "true")
   },
 }
 
-/** A placeholder for a profile row while it loads. */
+/**
+ * A placeholder for a profile row while it loads. The wrapper that will hold
+ * the real content has `aria-busy` until it arrives.
+ */
 export const ProfileRow: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
+    <div aria-busy="true" className="flex items-center gap-4">
       <Skeleton className="size-12 rounded-full" />
       <div className="grid gap-2">
         <Skeleton className="h-4 w-48" />

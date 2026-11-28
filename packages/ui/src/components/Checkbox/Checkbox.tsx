@@ -2,7 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "cn"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, MinusIcon } from "lucide-react"
 
 import styles from "./Checkbox.module.css"
 
@@ -19,7 +19,8 @@ function Checkbox({ className, ...props }: CheckboxProps) {
         data-slot="checkbox-indicator"
         className={styles.indicator}
       >
-        <CheckIcon />
+        <CheckIcon className={styles.checkIcon} />
+        <MinusIcon className={styles.minusIcon} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )

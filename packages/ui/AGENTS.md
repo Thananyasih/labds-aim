@@ -53,6 +53,10 @@ Run these from the repo root. pnpm is pinned in `packageManager`. If `pnpm` isn'
   - Select variants with `.button[data-variant="outline"]`. CSS Modules needs a local class in every selector.
   - **Never `@apply dark:*`, `group-*` or `peer-*` in a module.** They compile to `.dark` / `.group` / `.peer` class selectors, which CSS Modules hashes, so the rule silently never matches. Write `:global(.dark) & { … }`, `:global(.group)[data-disabled="true"] & { … }` or `:global(.peer):disabled ~ & { … }` instead. Pseudo-class and attribute variants (`hover:`, `focus-visible:`, `aria-invalid:`, `data-open:`, `md:`) are safe to `@apply`.
   - **Animations:** CSS Modules also hashes animation names. `@apply animate-in` / `animate-out` (tw-animate-css) only works if the module declares its own `@keyframes enter` / `exit`. Copy them from `Dialog.module.css`.
+- **Accessibility defaults (WCAG 2.2):**
+  - Form controls and fields show their edge with `border-control-border` at rest (3:1 against the page, WCAG 1.4.11), not `border-transparent`. Focus uses `border-ring` (also 3:1) plus the `ring-ring/30` halo.
+  - Every module with animations or transitions ends with a `@media (prefers-reduced-motion: reduce)` block that sets `animation: none !important; transition: none !important` on the animated classes.
+  - Check new colour pairs against WCAG before adding tokens: 4.5:1 for text, 3:1 for control edges and focus indicators.
 - **Starting from shadcn:** this repo has no `components.json`, so `shadcn add` doesn't install here. Read the registry source with `npx shadcn@latest view <name>` and port it into the folder layout above: classes into the module, `cva` variants into `data-*` selectors, imports of other components as relative paths (`../Button`).
 - **New component checklist:** export it from `src/index.ts`, add `<Name>.stories.tsx` and `<Name>.md` (see "Documentation and Storybook"), then `pnpm build` and commit the updated `CATALOG.md`.
 

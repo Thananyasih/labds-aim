@@ -155,4 +155,12 @@
       @apply text-accent-foreground;
     }
   }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .content {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }

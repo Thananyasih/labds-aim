@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { useRender } from "@base-ui/react/use-render"
 import { cn } from "cn"
 
 import styles from "./Card.module.css"
@@ -30,14 +33,22 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn(styles.title, className)}
-      {...props}
-    />
-  )
+type CardTitleProps = useRender.ComponentProps<"div">
+
+/**
+ * Renders a <div> by default. Pass `render={<h3 />}` (or the level that fits
+ * the page outline) so the title is a real heading.
+ */
+function CardTitle({ className, render, ...props }: CardTitleProps) {
+  return useRender({
+    defaultTagName: "div",
+    render,
+    props: {
+      "data-slot": "card-title",
+      className: cn(styles.title, className),
+      ...props,
+    },
+  })
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
@@ -89,4 +100,4 @@ export {
   CardHeader,
   CardTitle,
 }
-export type { CardProps, CardSize }
+export type { CardProps, CardSize, CardTitleProps }

@@ -14,7 +14,7 @@ A small label that appears when people hover over or focus an element, to name o
 | Situation                                          | Use instead                                                                    |
 | -------------------------------------------------- | ------------------------------------------------------------------------------ |
 | Information people must see to complete a task     | Show it on the page, e.g. hint text.                                           |
-| Interactive content (links, buttons)               | TODO: no Popover component yet.                                                |
+| Interactive content (links, buttons)               | Popover                                                                        |
 | Long explanations                                  | Hint text or a help page.                                                      |
 | Elements that can't be focused, such as plain text | Make the explanation visible instead. Keyboard and touch users can't reach it. |
 | Error messages                                     | Error text below the field.                                                    |
@@ -30,7 +30,7 @@ A small label that appears when people hover over or focus an element, to name o
 
 There are no visual variants. The tooltip is inverted (dark on light pages, light on dark pages) and at most 320px wide.
 
-**TooltipProvider:** `delay` (how long before it opens on hover, default 0 here).
+**TooltipProvider:** `delay` (how long before it opens on hover, default 400ms, so tooltips don't flash as the pointer crosses the page).
 
 **Tooltip:** `defaultOpen` / `open` and `onOpenChange`.
 
@@ -46,7 +46,7 @@ Behaviour: opens on hover and on keyboard focus; Escape or moving away closes it
 
 Writing: a few words, no full stop for a name ("Add to library"). The trigger's own accessible name (e.g. `aria-label`) should say the same thing, because screen readers may not read the tooltip.
 
-TODO: tooltips don't open on touch screens; check that no information is only in a tooltip.
+Tooltips don't open on touch screens, and some screen readers skip them, so never put needed information only in a tooltip. For an info icon that explains something, use a Popover. Don't put a tooltip on a disabled button: it can't be focused, so keyboard users never see it; show the reason on the page instead.
 
 ## Tokens used
 

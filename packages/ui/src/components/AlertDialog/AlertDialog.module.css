@@ -127,4 +127,13 @@
       @apply col-start-2;
     }
   }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .content {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }

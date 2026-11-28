@@ -16,7 +16,7 @@ A button that opens a list where people choose one option.
 | Only a few options, which people should compare | RadioGroup                                      |
 | People can pick several options                 | Checkbox list. TODO: no multi-select component. |
 | A very long list people need to search          | TODO: no Combobox (searchable select) yet.      |
-| Navigation or actions                           | TODO: no menu component yet.                    |
+| Navigation or actions                           | DropdownMenu                                    |
 
 ## Anatomy
 
@@ -58,6 +58,8 @@ States: placeholder (muted text), focus, open, invalid, disabled. The highlighte
 
 Keyboard: Enter, Space or the arrow keys open it; arrows move through options; Enter chooses; Escape closes.
 
+Every Select needs a visible Label (linked with `htmlFor`/`id`) or an `aria-label` on the trigger; the placeholder isn't a label. With `aria-invalid`, also show the error in text below the field and link it with `aria-describedby`; red alone isn't enough.
+
 ## Tokens used
 
 | Token                               | Where                                                         |
@@ -65,6 +67,7 @@ Keyboard: Enter, Space or the arrow keys open it; arrows move through options; E
 | `--input`                           | Trigger background (50% opacity).                             |
 | `--muted-foreground`                | Placeholder, chevron and group labels.                        |
 | `--ring`                            | Trigger focus border and ring.                                |
+| `--control-border`                  | Border at rest (3:1 against the page, WCAG 1.4.11).           |
 | `--destructive`                     | Error border and ring.                                        |
 | `--popover`, `--popover-foreground` | List background and text.                                     |
 | `--foreground`                      | Thin outline around the list (5%, 10% in dark mode).          |

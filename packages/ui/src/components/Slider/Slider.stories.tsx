@@ -47,11 +47,29 @@ export const Playground: Story = {
   },
 }
 
-/** Two values give two thumbs: a range. */
+/**
+ * Two values give two thumbs: a range. Name each thumb with `getAriaLabel`
+ * and say the value with units with `getAriaValueText`.
+ */
 export const Range: Story = {
-  args: { defaultValue: [20, 80], "aria-label": "Price range" },
+  args: {
+    defaultValue: [20, 80],
+    getAriaLabel: (index) => (index === 0 ? "Minimum price" : "Maximum price"),
+    getAriaValueText: (formatted) => `${formatted} THB`,
+  },
   play: async ({ canvas }) => {
-    await expect(canvas.getAllByRole("slider")).toHaveLength(2)
+    const [min, max] = canvas.getAllByRole("slider")
+    await expect(min).toHaveAccessibleName("Minimum price")
+    await expect(max).toHaveAccessibleName("Maximum price")
+    await expect(min).toHaveAttribute("aria-valuetext", "20 THB")
+  },
+}
+
+/** With no value, the slider shows one thumb at `min`. */
+export const NoValue: Story = {
+  args: { defaultValue: undefined, "aria-label": "Volume" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole("slider")).toHaveLength(1)
   },
 }
 
@@ -72,6 +90,9 @@ export const Vertical: Story = {
 }
 
 export const DarkMode: Story = {
-  args: { defaultValue: [20, 80], "aria-label": "Price range" },
+  args: {
+    defaultValue: [20, 80],
+    getAriaLabel: (index) => (index === 0 ? "Minimum price" : "Maximum price"),
+  },
   globals: { theme: "dark" },
 }

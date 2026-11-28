@@ -26,7 +26,7 @@ A thin line that divides content into groups, horizontally or vertically.
 
 A vertical separator needs a parent with a height, such as a flex row.
 
-Screen readers announce it as a separator. TODO: there's no option to hide a purely decorative line from them.
+Screen readers announce it as a separator. When the line is only visual (for example between footer links), set `decorative` so screen readers skip it.
 
 ## Tokens used
 
@@ -42,9 +42,9 @@ From the "Vertical" story:
 ```tsx
 <div className="flex h-5 items-center gap-4 text-sm">
   <span>Docs</span>
-  <Separator orientation="vertical" />
+  <Separator orientation="vertical" decorative />
   <span>Blog</span>
-  <Separator orientation="vertical" />
+  <Separator orientation="vertical" decorative />
   <span>Support</span>
 </div>
 ```

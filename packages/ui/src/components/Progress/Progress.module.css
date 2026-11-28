@@ -1,6 +1,17 @@
 @reference "../../styles/build.css";
 
-/* See Button.module.css for the layer conventions. */
+/*
+ * See Button.module.css for the layer conventions. CSS Modules hashes the
+ * animation name, so the keyframes live here (see Skeleton.module.css).
+ */
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
 
 @layer components {
   .progress {
@@ -12,7 +23,12 @@
   }
 
   .indicator {
-    @apply h-full bg-primary transition-all;
+    @apply h-full bg-primary transition-[width];
+
+    /* value={null}: the amount is unknown, so a short bar slides across. */
+    &[data-indeterminate] {
+      @apply w-2/5 animate-[indeterminate_1.5s_ease-in-out_infinite];
+    }
   }
 
   .label {
@@ -21,5 +37,13 @@
 
   .value {
     @apply ml-auto text-sm text-muted-foreground tabular-nums;
+  }
+
+  /* Respect the OS "reduce motion" setting. The indeterminate bar stays still. */
+  @media (prefers-reduced-motion: reduce) {
+    .indicator {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

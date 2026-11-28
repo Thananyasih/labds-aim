@@ -36,7 +36,9 @@ There are no visual variants.
 | children (AvatarFallback)  | Text                  | –         | One or two initials.                                      |
 | `className`                | Extra styles          | –         | One-off overrides.                                        |
 
-Accessibility: give the image an `alt` with the person's name, unless the name is already written next to it (then use `alt=""`). A status dot shown only as colour needs a text equivalent, e.g. `aria-label="Online"`. TODO: the badge has a single colour (primary); there are no status colours such as online/away/busy.
+Accessibility: give the image an `alt` with the person's name, unless the name is already written next to it (then use `alt=""`). Initials in the fallback are read out letter by letter, so when no name is nearby, give the Avatar `role="img"` and an `aria-label` with the full name. A status dot shown only as colour needs a text equivalent: put hidden text inside the badge (`<span className="sr-only">Online</span>`). Give the group count a label too, e.g. `aria-label="4 more members"`.
+
+AvatarFallback `delay` (ms) waits before showing initials, so they don't flash while a fast image loads, e.g. `delay={600}`.
 
 ## Tokens used
 

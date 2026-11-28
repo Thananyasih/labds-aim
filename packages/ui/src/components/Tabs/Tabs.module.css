@@ -85,6 +85,16 @@
   /* ---------- Content ---------- */
 
   .content {
-    @apply flex-1 text-sm outline-none;
+    @apply flex-1 rounded-lg text-sm outline-none;
+    /* Base UI makes the open panel focusable (tabIndex 0), so it needs a focus style. */
+    @apply focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring;
+  }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .trigger {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

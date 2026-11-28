@@ -15,8 +15,8 @@ A single-line field where people type a short answer, such as a name, email or p
 
 | Situation                                  | Use instead                                                                                                                                       |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Long or multi-line answers                 | A text area. TODO: the design system has no Textarea yet.                                                                                         |
-| Choosing from a known set of options       | A select or radio group. TODO: neither exists in the design system yet.                                                                           |
+| Long or multi-line answers                 | Textarea.                                                                                                                                         |
+| Choosing from a known set of options       | Select or RadioGroup.                                                                                                                             |
 | Whole numbers, such as an amount or a code | The text type with a numeric keyboard hint (`inputmode="numeric"`), not the number type, which changes value on scroll and gives little feedback. |
 | One-time codes or security answers         | The text type, not password.                                                                                                                      |
 | Dates                                      | TODO: no guidance or date component yet.                                                                                                          |
@@ -75,9 +75,8 @@ Built in:
 
 Gaps found against WCAG 2.2, measured from the token values:
 
-- TODO: the field's background against the page is 1.12:1 in light mode and 1.17:1 in dark mode, with no border at rest. WCAG 1.4.11 asks for 3:1 when the boundary is what identifies the field. Decide whether a resting border is needed.
-- TODO: placeholder text is 4.30:1 on the field in light mode, below the 4.5:1 required by WCAG 1.4.3. Dark mode passes at 6.53:1.
-- TODO: the focus border is 2.59:1 against the page in light mode, below the 3:1 in WCAG 1.4.11. Dark mode passes at 4.11:1.
+- The border at rest (`--control-border`) is 3.65:1 against the page in light mode and 4.11:1 in dark mode, and the focus border is 3.65:1 / 4.11:1, both above the 3:1 in WCAG 1.4.11.
+- Placeholder text is 4.54:1 on the field in light mode and 6.53:1 in dark mode, above the 4.5:1 in WCAG 1.4.3.
 - The error border passes, at 4.76:1 in light mode and 6.83:1 in dark mode.
 
 ## Tokens used
@@ -87,6 +86,7 @@ Gaps found against WCAG 2.2, measured from the token values:
 | `--input`            | Field background (50% opacity).                                                                           |
 | `--muted-foreground` | Placeholder text.                                                                                         |
 | `--ring`             | Focus border and ring (ring at 30%).                                                                      |
+| `--control-border`   | Border at rest (3:1 against the page, WCAG 1.4.11).                                                       |
 | `--destructive`      | Error border and ring (ring at 20%, stronger in dark mode).                                               |
 | `--foreground`       | Text of the file-picker button. Typed text inherits the surrounding text colour, normally `--foreground`. |
 | `--radius`           | Corners (2.2 × `--radius`, fully rounded).                                                                |

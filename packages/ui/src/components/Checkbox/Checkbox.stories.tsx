@@ -91,3 +91,21 @@ export const DarkMode: Story = {
   ...States,
   globals: { theme: "dark" },
 }
+
+/**
+ * `indeterminate` shows a dash: some, but not all, of a group is selected
+ * (for example a "Select all" checkbox).
+ */
+export const Indeterminate: Story = {
+  args: { indeterminate: true },
+  render: (args) => (
+    <Label>
+      <Checkbox {...args} />
+      Select all
+    </Label>
+  ),
+  play: async ({ canvas }) => {
+    const checkbox = canvas.getByRole("checkbox", { name: "Select all" })
+    await expect(checkbox).toHaveAttribute("aria-checked", "mixed")
+  },
+}

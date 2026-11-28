@@ -45,7 +45,7 @@ Keyboard: Tab moves between headings; Enter or Space opens and closes.
 
 Writing: phrase headings as the question or topic people look for ("How long does shipping take?").
 
-Each heading is a level-3 heading (`h3`). TODO: AccordionTrigger offers no way to change the level, so an accordion under an `h3` or deeper breaks the page's heading order.
+Each trigger sits in a heading, `h3` by default. Set `headingLevel` on AccordionTrigger (2–6) to fit the page's heading order.
 
 ## Tokens used
 

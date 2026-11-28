@@ -101,3 +101,30 @@ export const DarkMode: Story = {
   args: { defaultValue: ["shipping"] },
   globals: { theme: "dark" },
 }
+
+/**
+ * Each trigger sits in a heading (h3 by default). Set `headingLevel` on
+ * AccordionTrigger to fit the page outline, e.g. 2 under a page's h1.
+ */
+export const HeadingLevel: Story = {
+  render: (args) => (
+    <Accordion {...args}>
+      <AccordionItem value="a">
+        <AccordionTrigger headingLevel={2}>
+          How long does shipping take?
+        </AccordionTrigger>
+        <AccordionContent>
+          Orders arrive within 3–5 working days.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  ),
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("heading", {
+        level: 2,
+        name: "How long does shipping take?",
+      })
+    ).toBeInTheDocument()
+  },
+}

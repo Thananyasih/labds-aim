@@ -9,8 +9,10 @@ const meta = {
   tags: ["autodocs"],
   args: {
     orientation: "horizontal",
+    decorative: false,
   },
   argTypes: {
+    decorative: { control: "boolean" },
     orientation: { control: "select", options: ["horizontal", "vertical"] },
     className: { control: "text" },
   },
@@ -36,9 +38,12 @@ export const Playground: Story = {
   },
 }
 
-/** A vertical separator between inline items. Its parent sets the height. */
+/**
+ * A vertical separator between inline items. Its parent sets the height.
+ * The line is only visual here, so it's `decorative`: screen readers skip it.
+ */
 export const Vertical: Story = {
-  args: { orientation: "vertical" },
+  args: { orientation: "vertical", decorative: true },
   render: (args) => (
     <div className="flex h-5 items-center gap-4 text-sm">
       <span>Docs</span>
@@ -52,4 +57,12 @@ export const Vertical: Story = {
 
 export const DarkMode: Story = {
   globals: { theme: "dark" },
+}
+
+/** `decorative` hides the line from screen readers (role="none"). */
+export const Decorative: Story = {
+  ...Vertical,
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole("separator")).toBeNull()
+  },
 }

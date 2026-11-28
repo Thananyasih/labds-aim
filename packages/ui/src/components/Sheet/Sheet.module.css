@@ -21,7 +21,7 @@
   }
 
   .content {
-    @apply fixed z-50 flex flex-col bg-popover bg-clip-padding text-sm text-popover-foreground shadow-xl transition duration-200 ease-in-out;
+    @apply fixed z-50 flex flex-col overflow-y-auto bg-popover bg-clip-padding text-sm text-popover-foreground shadow-xl transition duration-200 ease-in-out;
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -48,7 +48,7 @@
   }
 
   .content[data-side="top"] {
-    @apply inset-x-0 top-0 h-auto border-b;
+    @apply inset-x-0 top-0 h-auto max-h-dvh border-b;
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -57,7 +57,7 @@
   }
 
   .content[data-side="bottom"] {
-    @apply inset-x-0 bottom-0 h-auto border-t;
+    @apply inset-x-0 bottom-0 h-auto max-h-dvh border-t;
 
     &[data-starting-style],
     &[data-ending-style] {
@@ -84,5 +84,14 @@
 
   .description {
     @apply text-sm text-muted-foreground;
+  }
+
+  /* Respect the OS "reduce motion" setting: no animations or transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .content {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 }

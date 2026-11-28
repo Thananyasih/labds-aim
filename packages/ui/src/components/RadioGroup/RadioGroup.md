@@ -43,16 +43,17 @@ States: unselected (soft filled circle), selected (primary colour with a white d
 
 Keyboard: Tab moves into the group on the selected option; arrow keys move to and select the next option.
 
-Labelling: wrap each item and its text in a Label. TODO: there's no group heading (fieldset/legend) component; name the group with `aria-label` or `aria-labelledby` for now.
+Labelling: wrap each item and its text in a Label. Name the group from a visible heading with `aria-labelledby`; use `aria-label` only when there is no visible heading. For an error, set `aria-invalid` on the group and show the error in text, linked with `aria-describedby`.
 
 ## Tokens used
 
-| Token                               | Where                                |
-| ----------------------------------- | ------------------------------------ |
-| `--input`                           | Unselected background (90% opacity). |
-| `--primary`, `--primary-foreground` | Selected background and dot.         |
-| `--ring`                            | Focus border and ring.               |
-| `--destructive`                     | Error border and ring.               |
+| Token                               | Where                                               |
+| ----------------------------------- | --------------------------------------------------- |
+| `--input`                           | Unselected background (90% opacity).                |
+| `--primary`, `--primary-foreground` | Selected background and dot.                        |
+| `--ring`                            | Focus border and ring.                              |
+| `--control-border`                  | Border at rest (3:1 against the page, WCAG 1.4.11). |
+| `--destructive`                     | Error border and ring.                              |
 
 ## Example
 

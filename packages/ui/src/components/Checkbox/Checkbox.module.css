@@ -7,13 +7,14 @@
 
 @layer components {
   .checkbox {
-    @apply relative flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-transparent bg-input/90 transition-shadow outline-none;
+    @apply relative flex size-4 shrink-0 items-center justify-center rounded-[5px] border border-control-border bg-input/90 transition-shadow outline-none;
     /* Larger, invisible hit area around the 16px box. */
     @apply after:absolute after:-inset-x-3 after:-inset-y-2;
     @apply focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30;
     @apply data-disabled:cursor-not-allowed data-disabled:opacity-50;
     @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20;
     @apply data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground;
+    @apply data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground;
 
     &[aria-invalid="true"][aria-checked="true"] {
       @apply border-primary;
@@ -30,5 +31,18 @@
     & > svg {
       @apply size-3.5;
     }
+  }
+
+  /* The indicator shows a check when checked and a dash when indeterminate. */
+  .minusIcon {
+    @apply hidden;
+  }
+
+  .checkbox[data-indeterminate] .minusIcon {
+    @apply block;
+  }
+
+  .checkbox[data-indeterminate] .checkIcon {
+    @apply hidden;
   }
 }

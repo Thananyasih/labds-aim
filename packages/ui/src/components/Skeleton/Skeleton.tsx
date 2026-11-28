@@ -7,6 +7,9 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
+      // An empty placeholder: nothing for screen readers to read. Mark the
+      // loading region with aria-busy instead (see Skeleton.md).
+      aria-hidden="true"
       className={cn(styles.skeleton, className)}
       {...props}
     />

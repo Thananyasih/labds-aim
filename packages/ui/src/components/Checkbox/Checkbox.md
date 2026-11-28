@@ -30,20 +30,21 @@ There are no visual variants and no size options. The box is 16px, with a larger
 | `aria-invalid`                                     | true / false                 | false   | Shows the error state: a red border and ring. |
 | `className`                                        | Extra styles                 | –       | One-off overrides.                            |
 
-TODO: Base UI supports an "indeterminate" (partly ticked) state, but it has no distinct look or story here.
+`indeterminate` shows a dash for a partly selected group, such as a "Select all" checkbox. Screen readers announce it as mixed.
 
 States: unticked (soft filled box), ticked (filled with the primary colour and a white tick), focus (focus-colour ring), disabled (50% opacity), invalid (red border and ring). Dark mode follows automatically.
 
-Labelling: wrap the checkbox and its text in a Label, so clicking the text toggles it and screen readers announce the text. Space toggles it from the keyboard.
+Labelling: wrap the checkbox and its text in a Label, so clicking the text toggles it and screen readers announce the text. Space toggles it from the keyboard. With `aria-invalid`, also show the error in text and link it with `aria-describedby`; red alone isn't enough.
 
 ## Tokens used
 
-| Token                               | Where                              |
-| ----------------------------------- | ---------------------------------- |
-| `--input`                           | Unticked background (90% opacity). |
-| `--primary`, `--primary-foreground` | Ticked background and tick.        |
-| `--ring`                            | Focus border and ring.             |
-| `--destructive`                     | Error border and ring.             |
+| Token                               | Where                                               |
+| ----------------------------------- | --------------------------------------------------- |
+| `--input`                           | Unticked background (90% opacity).                  |
+| `--primary`, `--primary-foreground` | Ticked background and tick.                         |
+| `--ring`                            | Focus border and ring.                              |
+| `--control-border`                  | Border at rest (3:1 against the page, WCAG 1.4.11). |
+| `--destructive`                     | Error border and ring.                              |
 
 The corner radius is a fixed 5px, not a token.
 

@@ -19,7 +19,7 @@ A multi-line text field for longer answers, such as a message, description or co
 
 ## Props and variants
 
-There are no visual variants and no size options. The field fills its container's width, starts at least 64px tall, and grows as people type instead of showing a scrollbar. People can't resize it by dragging.
+There are no visual variants and no size options. The field fills its container's width, starts at least 64px tall, and grows as people type instead of showing a scrollbar. People can drag its corner to make it taller.
 
 | Prop                                | Values                   | Default | What it does                                                                             |
 | ----------------------------------- | ------------------------ | ------- | ---------------------------------------------------------------------------------------- |
@@ -38,13 +38,14 @@ TODO: there's no maximum height. Very long text keeps growing the field; set a m
 
 ## Tokens used
 
-| Token                | Where                       |
-| -------------------- | --------------------------- |
-| `--input`            | Background (50% opacity).   |
-| `--muted-foreground` | Placeholder text.           |
-| `--ring`             | Focus border and ring.      |
-| `--destructive`      | Error border and ring.      |
-| `--radius`           | Corners (1.8 × `--radius`). |
+| Token                | Where                                               |
+| -------------------- | --------------------------------------------------- |
+| `--input`            | Background (50% opacity).                           |
+| `--muted-foreground` | Placeholder text.                                   |
+| `--ring`             | Focus border and ring.                              |
+| `--control-border`   | Border at rest (3:1 against the page, WCAG 1.4.11). |
+| `--destructive`      | Error border and ring.                              |
+| `--radius`           | Corners (1.8 × `--radius`).                         |
 
 The same contrast caveats as Input apply (field background and placeholder in light mode); see Input.md.
 

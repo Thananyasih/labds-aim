@@ -34,7 +34,9 @@ Unlike a Dialog, clicking the backdrop doesn't close it, and there is no × butt
 | `size` (Content)           | `default`, `sm` | `default`                            | `default`: up to 448px, text left-aligned on wider screens. `sm`: 320px, centred, buttons side by side. |
 | `variant` (Action, Cancel) | Button variants | Action: `default`, Cancel: `outline` | Use `destructive` on the Action for delete-type actions.                                                |
 
-AlertDialogAction doesn't close the popup by itself; the page closes it when the action finishes. TODO: confirm with developers how closing is handled.
+AlertDialogAction doesn't close the popup by itself. For a quick action, close it when the action runs; for slow work (such as saving), keep it open until the work finishes, then close it.
+
+Focus: put AlertDialogCancel before AlertDialogAction (as in the example), so focus starts on the safe choice, not the destructive one. Always include AlertDialogTitle and AlertDialogDescription; screen readers use them to name and describe the popup.
 
 Writing: the title asks the question ("Delete this project?"); the description says what will happen; the action button repeats the verb ("Delete"), not "OK".
 

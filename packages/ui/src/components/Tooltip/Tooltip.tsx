@@ -6,7 +6,8 @@ import { cn } from "cn"
 import styles from "./Tooltip.module.css"
 
 function TooltipProvider({
-  delay = 0,
+  // 400ms: long enough that tooltips don't flash as the pointer crosses the page.
+  delay = 400,
   ...props
 }: TooltipPrimitive.Provider.Props) {
   return (

@@ -31,7 +31,7 @@ The slider fills its container's width (or height, when vertical).
 | `disabled`     | `true`, `false`          | `false`      | Fades the slider and blocks changes.                   |
 | `className`    | Extra styles             | –            | One-off overrides.                                     |
 
-TODO: if no value is given, the slider shows two thumbs (at `min` and `max`). Always set `defaultValue` or `value`.
+With no `value` or `defaultValue`, the slider shows one thumb at `min`. Name a range's thumbs with `getAriaLabel` (e.g. "Minimum price", "Maximum price"), and use `getAriaValueText` for values with units.
 
 Label it: give the slider an `aria-label` or a visible label, and show the current value as text when the exact number matters.
 
@@ -51,5 +51,9 @@ From the "Range" story:
 
 <!-- prettier-ignore -->
 ```tsx
-<Slider defaultValue={[20, 80]} aria-label="Price range" />
+<Slider
+  defaultValue={[20, 80]}
+  getAriaLabel={(index) => (index === 0 ? "Minimum price" : "Maximum price")}
+  getAriaValueText={(formatted) => `${formatted} THB`}
+/>
 ```

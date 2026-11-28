@@ -34,7 +34,7 @@ A panel that slides in from an edge of the screen over the page, for a task or d
 | `showCloseButton`   | `true`, `false`                  | `true`  | Shows the × button in the top-right corner.                                   |
 | `className`         | Extra styles                     | –       | One-off overrides, such as width.                                             |
 
-Escape, the × button or a click on the backdrop closes it. Always give it a SheetTitle so screen readers can name it. Content inside SheetContent sets its own padding (the header and footer have 24px).
+Escape, the × button or a click on the backdrop closes it. If you hide the × (`showCloseButton={false}`), add a SheetClose button in the content, so touch and screen reader users can still close it. Always give it a SheetTitle so screen readers can name it. Long content scrolls inside the sheet. Content inside SheetContent sets its own padding (the header and footer have 24px).
 
 ## Tokens used
 

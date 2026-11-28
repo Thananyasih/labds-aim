@@ -29,12 +29,13 @@ Rows and columns for comparing structured data, such as invoices, users or order
 
 There are no variants. Rows are highlighted on hover.
 
-| Prop / attribute              | Values       | What it does                                      |
-| ----------------------------- | ------------ | ------------------------------------------------- |
-| `data-state="selected"` (Row) | `selected`   | Highlights a selected row.                        |
-| `className`                   | Extra styles | One-off overrides, e.g. `text-right` for numbers. |
+| Prop / attribute              | Values       | What it does                                                            |
+| ----------------------------- | ------------ | ----------------------------------------------------------------------- |
+| `data-state="selected"` (Row) | `selected`   | Highlights a selected row. Also set `aria-selected="true"`.             |
+| `scope` (TableHead)           | `col`, `row` | `col` by default. Use `row` when the first cell of a row is its header. |
+| `className`                   | Extra styles | One-off overrides, e.g. `text-right` for numbers.                       |
 
-Right-align numbers so they line up. Cells don't wrap text; long content makes the table scroll.
+Right-align numbers so they line up. Cells don't wrap text; long content makes the table scroll, and the scroll area can then be reached with Tab and scrolled with the arrow keys. Don't show selection by colour alone: add a checkbox column or similar.
 
 ## Tokens used
 

@@ -36,7 +36,9 @@ PopoverContent is 288px wide.
 | `sideOffset`          | Number (px)                      | 4        | Gap between trigger and panel.         |
 | `className`           | Extra styles                     | –        | One-off overrides, such as width.      |
 
-It flips to the other side when there isn't room. Escape or a click outside closes it.
+It flips to the other side when there isn't room. Escape or a click outside closes it. Add a **PopoverClose** button when the panel holds a form, so touch and screen reader users have a clear way out.
+
+Give every popover a PopoverTitle (or an `aria-label` on PopoverContent); screen readers use it to name the panel. Open it on click, not on hover only: hover doesn't work on touch screens or from the keyboard.
 
 ## Tokens used
 

@@ -46,7 +46,7 @@ A row of labels that switches between related views in the same place, showing o
 
 States: active, hover, focus, disabled (50%, skipped by the keyboard). Dark mode follows automatically.
 
-Keyboard: Tab moves into the active tab; arrow keys move between tabs.
+Keyboard: Tab moves into the active tab; arrow keys move between tabs; Enter or Space opens the focused tab. Tab again moves into the open panel. To open tabs as soon as the arrow keys reach them, set `activateOnFocus` on TabsList (only when panels load instantly). `keepMounted` on TabsContent keeps a hidden panel's state.
 
 Writing: keep tab labels to one or two words, and don't use more tabs than fit on one line on small screens. TODO: no guidance yet for tabs that overflow.
 
