@@ -12,7 +12,7 @@ Stack: React 19 · TypeScript 6 · Base UI (`@base-ui/react`) · Tailwind CSS v4
 
 ## Commands
 
-Run these from the repo root. pnpm is pinned in `packageManager`. If `pnpm` isn't on PATH, use `npx -y pnpm@10.18.0 <cmd>` instead. Consumer apps may use npm, but don't run npm here.
+Run these from the repo root. pnpm is pinned in `packageManager` and is also a root devDependency, so `npm run <script>` from the root works without a global pnpm (Node 25+ no longer ships corepack). If `pnpm` isn't on PATH, use `npm run <script>` or `npx -y pnpm@10.18.0 <cmd>`. Install dependencies with pnpm only (`npx -y pnpm@10.18.0 install`), never `npm install`, which would ignore `pnpm-lock.yaml`.
 
 | Task                   | Command                                                      |
 | ---------------------- | ------------------------------------------------------------ |
