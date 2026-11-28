@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this
 
 ## What this is
 
-`@aimthyy/lab-ds` is the design system: tokens and components live here, and this repo is their single source of truth. It's published on the public npm registry (npmjs.com) under the MIT license. **Only the owner decides when to publish: never run `npm publish` or bump the version unless asked.** Publish from `packages/ui` with `npm publish` (npm runs `prepublishOnly` first); bump `version` per semver before each release. Its main consumers are Next.js (App Router) apps, but the package has no Next.js dependency and is built with Vite.
+`@aimthyy/lab-ds` is the design system: tokens and components live here, and this repo is their single source of truth. It's published on the public npm registry (npmjs.com) under the MIT license. **Only the owner decides when to publish: never run `npm publish` or bump the version unless asked.** Versions are managed with Changesets: add a changeset (`npm run changeset`) in every PR that changes the package, and never edit `version` by hand. Pushes to `develop` build a beta snapshot tarball in CI; the owner publishes it with `--tag beta`. See `RELEASING.md` at the repo root. Its main consumers are Next.js (App Router) apps, but the package has no Next.js dependency and is built with Vite.
 
 The first consumer is the DSAI-adv Next.js app (`~/Desktop/DSwithAI/DSAI-adv`). It installs this repo as a local `file:` dependency and has no component copies of its own; see "Consumers" below. Storybook lives in `apps/storybook`; see "Documentation and Storybook" below.
 
@@ -133,6 +133,6 @@ DSAI-adv (`~/Desktop/DSwithAI/DSAI-adv`) depends on `"@aimthyy/lab-ds": "file:..
 
 A copy doesn't update itself. After changing anything here, run `npm run ds:update` in DSAI-adv: it runs `pnpm build` here, removes the old copy, and reinstalls. A plain `npm install` there keeps the stale copy. Restart DSAI-adv's dev server if it doesn't pick up the change.
 
-## Not decided yet
+## Release tooling
 
-Ask the user before choosing either of these: the release/versioning tool (e.g. Changesets) or the CI provider.
+Versioning uses Changesets and CI runs on GitHub Actions (`.github/workflows/ci.yml` and `beta-snapshot.yml`). Ask the user before changing either.
